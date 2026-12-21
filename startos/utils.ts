@@ -6,9 +6,9 @@ import { sdk } from './sdk'
 export const relayPort = 49737
 
 // The operator surface: the status page, /healthz, /readyz, /metrics and the
-// capability doc. Exported as a UI interface over LAN and Tor only — it has no
-// authentication of its own, so StartOS supplies it and interfaces.ts keeps the
-// binding off any public gateway.
+// capability doc. Exported as a UI interface. It has no authentication of its
+// own, and which addresses serve it is the operator's choice — see
+// interfaces.ts.
 export const adminPort = 9200
 export const adminBaseUrl = `http://127.0.0.1:${adminPort}`
 
@@ -26,7 +26,7 @@ export const adminTokenFile = `${dataMountpoint}/admin-token`
 
 // The seed and store.json are the only durable state; both live here.
 export const relayMounts = sdk.Mounts.of().mountVolume({
-  volumeId: 'main',
+  volume: sdk.volumes.main,
   subpath: null,
   mountpoint: dataMountpoint,
   readonly: false,
@@ -36,7 +36,7 @@ export const relayMounts = sdk.Mounts.of().mountVolume({
 // directory take this rather than relayMounts: they run while the daemon holds
 // the volume read-write, and nothing in a read path should be able to write.
 export const relayMountsReadonly = sdk.Mounts.of().mountVolume({
-  volumeId: 'main',
+  volume: sdk.volumes.main,
   subpath: null,
   mountpoint: dataMountpoint,
   readonly: true,
@@ -129,11 +129,11 @@ export type ReachabilityState =
 /** The relay's /readyz response. */
 export type ReadyzBody = {
   ready: boolean
-  // Absent before upstream 0.4.2. `firewalled: false` alone is not reachable:
-  // a relay whose outbound port is rewritten is 'port-unstable', and one still
-  // learning its public address is 'unknown'.
-  state?: ReachabilityState
-  directlyReachable?: boolean
+  // `firewalled: false` alone is not reachable: a relay whose outbound port is
+  // rewritten is 'port-unstable', and one still learning its public address is
+  // 'unknown'.
+  state: ReachabilityState
+  directlyReachable: boolean
   firewalled: boolean | null
   // False when MIRALL_RELAY_ASSUME_REACHABLE forced `firewalled` rather than
   // hyperdht measuring it. Without this, `firewalled: false` reads as a verdict

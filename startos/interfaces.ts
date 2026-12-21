@@ -6,12 +6,14 @@ export const setInterfaces = sdk.setupInterfaces(async ({ effects }) => {
   const relayHost = sdk.MultiHost.of(effects, 'relay')
 
   // No known protocol fits: this is raw UDP carrying a Noise handshake. A bind
-  // with no SSL to add becomes a plain port forward, and StartOS forwards those
-  // for both TCP and UDP, which is what HyperDHT needs. `secure: { ssl: false }`
-  // says what ssh says — encrypted by the protocol itself, not by TLS — so
-  // StartOS neither terminates nor wraps it.
+  // with no SSL to add becomes a plain port forward, and `transport` narrows
+  // it to UDP — the relay listens on nothing else, and `protocol: null` would
+  // otherwise forward TCP as well. `secure: { ssl: false }` says what ssh
+  // says — encrypted by the protocol itself, not by TLS — so StartOS neither
+  // terminates nor wraps it.
   const relayOrigin = await relayHost.bindPort(relayPort, {
     protocol: null,
+    transport: ['udp'],
     preferredExternalPort: relayPort,
     addSsl: null,
     secure: { ssl: false },

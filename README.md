@@ -193,8 +193,8 @@ page's asset URLs are document-relative.
 The relay interface is bound with no protocol and `secure: { ssl: false }` — the
 same shape StartOS uses for ssh: encrypted by the protocol itself, not by TLS, so
 StartOS neither terminates nor wraps it. Such a bind becomes a plain port
-forward, and StartOS installs those for TCP and UDP alike, which is what HyperDHT
-needs.
+forward, and `transport: ['udp']` limits it to UDP, the only protocol the relay
+listens on.
 
 Tor and `.local` addresses are meaningless here: peers reach the relay by UDP at
 its public IP, not by hostname. What matters is that **UDP 49737 arrives at this
@@ -365,9 +365,7 @@ While the relay is re-learning its public address after an IP change
 10 minutes (`UNKNOWN_GRACE_MS` in `startos/main.ts`), then fails. A home line with a
 dynamic IP goes through this on every reconnect; a server with a static IP never
 does. The timer lives in the health-check process, so a restart starts it over,
-which is right because the relay itself restarts through `starting`. Against an
-upstream older than 0.4.2, `/readyz` has no `state` and the check falls back to the
-`firewalled` flag alone.
+which is right because the relay itself restarts through `starting`.
 
 While it is failing the check is re-run every 30 seconds, not at the SDK's default
 of every second: each failure is a log line, and a firewalled relay stays that way
@@ -543,12 +541,13 @@ setup 2 is the only option. IPv6 does not help: the DHT is IPv4-only.
    A port forward used to be inbound-only on both StartOS and StartTunnel: the
    relay's outbound flows went through a generic masquerade, which picks a new
    source port whenever 49737 clashes with an existing NAT mapping, and every
-   later flow then inherits that port. StartOS **0.4.0.2** and StartTunnel
-   **1.3.1** pin a forward's outbound UDP source port to its external port
+   later flow then inherits that port. StartOS from **0.4.0.2** and StartTunnel
+   from **1.3.1** pin a forward's outbound UDP source port to its external port
    ([start-technologies#4104](https://github.com/Start9Labs/start-technologies/pull/4104)).
-   Both hops need the fix: on 2026-10-17 a box already on 0.4.0.2 still went red
-   because its StartTunnel server ran 1.3.0 and sent 40 of 42 outbound flows from
-   port 4178. Updating StartTunnel to 1.3.1 cleared it. Inbound traffic still
+   This package requires StartOS 0.4.3, so the server always has the fix; a
+   StartTunnel server is updated separately and may not. On 2026-10-17 a relay
+   went red because its StartTunnel server ran 1.3.0 and sent 40 of 42 outbound
+   flows from port 4178. Updating StartTunnel to 1.3.1 cleared it. Inbound traffic still
    arrived on 49737 throughout, because HyperDHT offers peers a direct connection
    only when the port it is seen on is the port it listens on, and an
    inbound-only check cannot see the rewrite.
@@ -564,10 +563,9 @@ setup 2 is the only option. IPv6 does not help: the DHT is IPv4-only.
 
    1. **Gateway mismatch.** Set the Outbound Gateway to the gateway the relay's
       public address is on. Recheck after every install or update (limitation 10).
-   2. **StartOS older than 0.4.0.2, or StartTunnel older than 1.3.1.** Update
-      whichever is behind (StartTunnel: *Settings → Version → Check for Updates*,
-      or `start-tunnel update apply` as root on the server), then restart the
-      relay. With SSH, the hop doing the rewriting shows up in conntrack: on the
+   2. **StartTunnel older than 1.3.1.** Update it (*Settings → Version → Check
+      for Updates*, or `start-tunnel update apply` as root on the server), then
+      restart the relay. With SSH, the hop doing the rewriting shows up in conntrack: on the
       box, `sudo conntrack -L -p udp -s <relay container IP>`; on the StartTunnel
       server, `sudo conntrack -L -p udp -s <the box's tunnel IP>`. In each, a
       reply tuple whose `dport` is not 49737 is a rewritten flow.

@@ -57,6 +57,7 @@ export const showRelayKey = sdk.Action.withoutInput(
         masked: false,
         copyable: true,
         qr: true,
+        launchable: false,
       },
     }
   },

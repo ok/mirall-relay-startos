@@ -33,7 +33,7 @@ The build plumbing comes from the SDK — `Makefile` includes
 
 ## Testing the thing that actually matters
 
-The relay's job is to be reachable from the internet, and neither `npm run check` nor `make` can tell you whether it is. After sideloading:
+The relay's job is to be reachable from the internet, and `make` cannot tell you whether it is. After sideloading:
 
 1. Confirm the **Relay** health check is green — the process is bound to UDP 49737.
 2. Confirm **Internet Reachability** is green. On a laptop or an unforwarded home server it will not be, and that is the correct answer.
@@ -87,5 +87,5 @@ See [UPDATING.md](UPDATING.md).
 
 1. Fork the repository and create a branch from `main`.
 2. Make your changes — including the doc updates above.
-3. Run `npm run check` and `npm run prettier`.
+3. Run `make`: it type-checks, formats `startos/` and packs.
 4. Open a pull request to `main`.
