@@ -2,23 +2,23 @@ import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
 
 export const current = VersionInfo.of({
   // <upstream version>:<package revision>
-  // Upstream 0.4.2: /readyz reports a rewritten outbound port and an unsettled
-  // public address as not reachable. 0.4.2:1 is a message and docs revision.
-  version: '0.4.2:1',
+  // Upstream 0.4.3: blind-relay 1.6.3 stops a stray datagram for a bridged
+  // stream from crashing the relay, and hyperdht moves to 6.36.0.
+  version: '0.4.3:0',
   releaseNotes: {
     en_US:
-      '**0.4.2:1**: when the Internet Reachability check reports that the relay’s outbound port is being rewritten, it now also says that StartOS before 0.4.0.2 and StartTunnel before 1.3.1 rewrite the port themselves, so update whichever is behind. *Test Reachability* and the instructions say the same. Nothing else changes.',
+      '**0.4.3:0**: fixes a crash. A single stray network packet aimed at a connection the relay was bridging could stop the relay and drop every connection on it; it is now ignored. The relay also moves to the networking library version current Mirall apps use. No settings change. Updating is recommended.',
     es_ES:
-      '**0.4.2:1**: cuando la comprobación de Accesibilidad desde Internet informa de que el puerto de salida del relé se está reescribiendo, ahora también indica que StartOS anterior a 0.4.0.2 y StartTunnel anterior a 1.3.1 reescriben el puerto por sí mismos, así que actualiza el que esté desactualizado. *Probar accesibilidad* y las instrucciones dicen lo mismo. No cambia nada más.',
+      '**0.4.3:0**: corrige un fallo. Un solo paquete de red perdido, dirigido a una conexión que el relé estaba puenteando, podía detener el relé y cortar todas sus conexiones; ahora se ignora. El relé pasa además a la versión de la biblioteca de red que usan las aplicaciones Mirall actuales. No cambia ningún ajuste. Se recomienda actualizar.',
     de_DE:
-      '**0.4.2:1**: Meldet die Prüfung der Internet-Erreichbarkeit, dass der ausgehende Port des Relays umgeschrieben wird, sagt sie jetzt auch, dass StartOS vor 0.4.0.2 und StartTunnel vor 1.3.1 den Port selbst umschreiben – aktualisiere, was davon veraltet ist. *Erreichbarkeit testen* und die Anleitung sagen dasselbe. Sonst ändert sich nichts.',
+      '**0.4.3:0**: behebt einen Absturz. Ein einzelnes verirrtes Netzwerkpaket an eine Verbindung, die das Relay gerade überbrückte, konnte das Relay beenden und alle seine Verbindungen trennen; es wird jetzt ignoriert. Außerdem wechselt das Relay auf die Version der Netzwerkbibliothek, die aktuelle Mirall-Apps verwenden. Keine Einstellung ändert sich. Das Update wird empfohlen.',
     pl_PL:
-      '**0.4.2:1**: gdy kontrola osiągalności z Internetu zgłasza, że port wychodzący przekaźnika jest przepisywany, informuje teraz także, że StartOS starszy niż 0.4.0.2 i StartTunnel starszy niż 1.3.1 same przepisują port, więc zaktualizuj ten, który jest nieaktualny. *Sprawdź osiągalność* i instrukcja mówią to samo. Nic więcej się nie zmienia.',
+      '**0.4.3:0**: naprawia awarię. Pojedynczy zabłąkany pakiet sieciowy skierowany do połączenia, które przekaźnik właśnie mostkował, mógł zatrzymać przekaźnik i zerwać wszystkie jego połączenia; teraz jest ignorowany. Przekaźnik przechodzi też na wersję biblioteki sieciowej, której używają aktualne aplikacje Mirall. Żadne ustawienie się nie zmienia. Aktualizacja jest zalecana.',
     fr_FR:
-      '**0.4.2:1** : lorsque le contrôle d’accessibilité depuis Internet signale que le port sortant du relais est réécrit, il indique désormais aussi que StartOS avant 0.4.0.2 et StartTunnel avant 1.3.1 réécrivent eux-mêmes le port ; mettez à jour celui qui est en retard. *Tester la joignabilité* et les instructions disent la même chose. Rien d’autre ne change.',
+      '**0.4.3:0** : corrige un plantage. Un seul paquet réseau égaré, adressé à une connexion que le relais était en train de relayer, pouvait arrêter le relais et couper toutes ses connexions ; il est désormais ignoré. Le relais passe aussi à la version de la bibliothèque réseau utilisée par les applications Mirall actuelles. Aucun réglage ne change. La mise à jour est recommandée.',
   },
   migrations: {
-    // Nothing to migrate. 0.4.2 changes no stored state; `access` in store.json
+    // Nothing to migrate. 0.4.3 changes no stored state; `access` in store.json
     // still defaults to 'open' for an install coming from before 0.4.0.
     up: async ({ effects }) => {},
     down: IMPOSSIBLE,
