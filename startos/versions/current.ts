@@ -2,18 +2,18 @@ import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
 
 export const current = VersionInfo.of({
   // <upstream version>:<package revision>
-  version: '0.4.3:1',
+  version: '0.4.6:0',
   releaseNotes: {
     en_US:
-      '**0.4.3:1**: rebuilt on the current StartOS SDK, and now requires StartOS 0.4.3 or later. The relay’s port is forwarded for UDP only, the one protocol it uses. The relay itself and its settings are unchanged.',
+      '**0.4.6**: security and reliability fixes from upstream 0.4.4 to 0.4.6. The relay no longer connects to a third party on a client’s behalf. A member removed while connecting is turned away, and the connection limits can no longer be bypassed. Filling the relay with unfinished pairings no longer locks other clients out. The relay refuses to start if its port is taken instead of moving to another one, and it stops faster. No settings change.',
     es_ES:
-      '**0.4.3:1**: reconstruido con el SDK actual de StartOS; ahora requiere StartOS 0.4.3 o posterior. El puerto del relé se reenvía solo para UDP, el único protocolo que utiliza. El relé y sus ajustes no cambian.',
+      '**0.4.6**: correcciones de seguridad y fiabilidad de las versiones 0.4.4 a 0.4.6 del relé. El relé ya no se conecta a terceros en nombre de un cliente. Un miembro eliminado mientras se conecta es rechazado, y los límites de conexión ya no se pueden eludir. Llenar el relé de emparejamientos sin terminar ya no deja fuera a los demás clientes. El relé se niega a arrancar si su puerto está ocupado en lugar de pasar a otro, y se detiene más rápido. Los ajustes no cambian.',
     de_DE:
-      '**0.4.3:1**: neu gebaut mit dem aktuellen StartOS-SDK; erfordert jetzt StartOS 0.4.3 oder neuer. Der Port des Relays wird nur noch für UDP weitergeleitet, das einzige Protokoll, das es verwendet. Das Relay selbst und seine Einstellungen bleiben unverändert.',
+      '**0.4.6**: Sicherheits- und Zuverlässigkeitskorrekturen aus den Relay-Versionen 0.4.4 bis 0.4.6. Das Relay verbindet sich nicht mehr im Auftrag eines Clients mit Dritten. Ein Mitglied, das während des Verbindungsaufbaus entfernt wird, wird abgewiesen, und die Verbindungslimits lassen sich nicht mehr umgehen. Wer das Relay mit unvollständigen Kopplungen füllt, sperrt andere Clients nicht mehr aus. Das Relay startet nicht, wenn sein Port belegt ist, statt auf einen anderen auszuweichen, und es stoppt schneller. Die Einstellungen bleiben unverändert.',
     pl_PL:
-      '**0.4.3:1**: przebudowany na aktualnym SDK StartOS; wymaga teraz StartOS 0.4.3 lub nowszego. Port przekaźnika jest przekierowywany tylko dla UDP, jedynego protokołu, którego używa. Sam przekaźnik i jego ustawienia pozostają bez zmian.',
+      '**0.4.6**: poprawki bezpieczeństwa i niezawodności z wersji przekaźnika od 0.4.4 do 0.4.6. Przekaźnik nie łączy się już z osobami trzecimi w imieniu klienta. Członek usunięty w trakcie łączenia jest odrzucany, a limitów połączeń nie da się już obejść. Zapełnienie przekaźnika niedokończonymi parowaniami nie blokuje już innych klientów. Przekaźnik nie uruchamia się, gdy jego port jest zajęty, zamiast przechodzić na inny, i szybciej się zatrzymuje. Ustawienia pozostają bez zmian.',
     fr_FR:
-      '**0.4.3:1** : reconstruit avec le SDK StartOS actuel ; nécessite désormais StartOS 0.4.3 ou plus récent. Le port du relais n’est plus redirigé que pour UDP, le seul protocole qu’il utilise. Le relais lui-même et ses réglages ne changent pas.',
+      '**0.4.6** : correctifs de sécurité et de fiabilité des versions 0.4.4 à 0.4.6 du relais. Le relais ne se connecte plus à un tiers pour le compte d’un client. Un membre retiré pendant sa connexion est refusé, et les limites de connexion ne peuvent plus être contournées. Remplir le relais d’appairages inachevés ne bloque plus les autres clients. Le relais refuse de démarrer si son port est occupé au lieu d’en prendre un autre, et il s’arrête plus vite. Les réglages ne changent pas.',
   },
   migrations: {
     up: async ({ effects }) => {},

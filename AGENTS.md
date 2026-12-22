@@ -28,12 +28,13 @@ verified, tried, and decided belongs in the commit message and the PR body.
 ## This repo
 
 - **The upstream application is a git submodule at `./mirall-relay`, and the image is built
-  from its Dockerfile.** Upstream's CI builds but does not push, so there is no tag to pull.
-  `git submodule update --init` before the first build.
+  from its Dockerfile.** Upstream also publishes `ghcr.io/ok/mirall-relay:<version>`
+  on each tag; this package does not pull it. `git submodule update --init` before the first
+  build.
 
 - **The base branch is `main`, not `master`.** The workflows are pointed at it accordingly.
 
-- **The image is distroless** (`gcr.io/distroless/nodejs22-debian12:nonroot`) — no shell, no
+- **The image is distroless** (`gcr.io/distroless/nodejs22-debian13:nonroot`) — no shell, no
   coreutils. Every in-container helper runs through `/nodejs/bin/node -e <script>`; see
   `prepareIdentityScript` in `startos/utils.ts`. A command written as a shell pipeline, or
   relying on a `#!/usr/bin/env node` shebang, fails with a bare "No such file or directory".

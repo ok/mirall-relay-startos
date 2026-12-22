@@ -1,9 +1,9 @@
 # Updating the upstream version
 
 Upstream is [mirall-relay](https://github.com/ok/mirall-relay), vendored as a git submodule at
-`./mirall-relay`. There is no published image — upstream's CI builds the Dockerfile without
-pushing it — so this package builds that Dockerfile from the pinned submodule commit. The
-submodule pointer *is* the version pin.
+`./mirall-relay`. Upstream publishes `ghcr.io/ok/mirall-relay:<version>` on each tag,
+but this package does not pull it: it builds upstream's Dockerfile from the pinned submodule
+commit. The submodule pointer *is* the version pin.
 
 ## Determining the upstream version
 
