@@ -13,8 +13,8 @@ export const manifest = setupManifest({
   volumes: ['main'],
   images: {
     'mirall-relay': {
-      // Upstream publishes no image yet (its CI builds without pushing), so we
-      // build its Dockerfile from the submodule.
+      // Built from upstream's Dockerfile at the pinned submodule commit, not
+      // pulled from the image upstream publishes to GHCR.
       source: { dockerBuild: { workdir: './mirall-relay' } },
       // The Dockerfile prunes prebuilt native addons by TARGETARCH and rejects
       // anything but amd64/arm64.
