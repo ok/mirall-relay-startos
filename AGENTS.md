@@ -47,10 +47,10 @@ verified, tried, and decided belongs in the commit message and the PR body.
   and the shapes of `/readyz` and `/status.json`. Re-check all of them when bumping the
   submodule — `UPDATING.md` is the list.
 
-- **The relay's port is raw UDP.** `interfaces.ts` binds it with `protocol: null` and
-  `secure: { ssl: false }`, which makes it a plain port forward — StartOS forwards those for
-  both TCP and UDP, which is what HyperDHT needs. Don't "fix" it to an http protocol.
+- **The relay's port is raw UDP.** `interfaces.ts` binds it with `protocol: null`,
+  `transport: ['udp']` and `secure: { ssl: false }`, which makes it a plain UDP port
+  forward. Don't "fix" it to an http protocol.
 
 - **Compiling proves nothing here.** The only question that matters is whether peers on the
-  internet can reach the UDP port; `tsc` and `make` cannot answer it. See CONTRIBUTING.md
+  internet can reach the UDP port; `make` cannot answer it. See CONTRIBUTING.md
   § Testing the thing that actually matters.

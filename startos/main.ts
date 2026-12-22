@@ -15,7 +15,7 @@ import {
   seedFile,
 } from './utils'
 
-type HealthResult = Omit<T.NamedHealthCheckResult, 'name'>
+type HealthResult = T.NamedHealthCheckResultKindInput
 
 // Every knob upstream exposes has a MIRALL_RELAY_* equivalent, so the relay
 // needs no arguments and no config file — just this environment.
@@ -31,8 +31,8 @@ function relayEnv(store: StoreShape | null): Record<string, string> {
     MIRALL_RELAY_PORT: `${relayPort}`,
     // Bound to all interfaces so the StartOS proxy can serve the status page;
     // health checks and actions still reach it on 127.0.0.1 from inside the
-    // container. The surface has no auth of its own — StartOS supplies it, and
-    // interfaces.ts keeps the binding off any public gateway. Upstream's
+    // container. The status page has no auth of its own, and the operator
+    // chooses which addresses serve it — see interfaces.ts. Upstream's
     // DNS-rebinding check stays off on a non-loopback bind by design, because a
     // proxy legitimately sets its own Host.
     MIRALL_RELAY_ADMIN_HOST: '0.0.0.0',
@@ -63,8 +63,7 @@ let unknownSince: number | null = null
 
 // /readyz's `state` is 'reachable' only when the relay is listening,
 // bootstrapped, not firewalled AND has a stable public address — the condition
-// that makes a relay useful. Before upstream 0.4.2 there is no `state`, and the
-// firewalled flag is all there is.
+// that makes a relay useful.
 async function checkReachability(): Promise<HealthResult> {
   try {
     const { ready, state, firewalled, probed } = await fetchReadyz()
@@ -73,7 +72,7 @@ async function checkReachability(): Promise<HealthResult> {
       return {
         result: 'failure',
         message: i18n(
-          'Reachable, but its outbound port is being rewritten, so peers cannot connect to it directly. If you publish the relay through StartTunnel, set its Outbound Gateway to StartTunnel too. StartOS before 0.4.0.2 and StartTunnel before 1.3.1 rewrite the port themselves, so update whichever is behind. If none of this applies, restart the relay; if it stays red, see Limitations in the instructions.',
+          'Reachable, but its outbound port is being rewritten, so peers cannot connect to it directly. If you publish the relay through StartTunnel, set its Outbound Gateway to StartTunnel too. StartTunnel before 1.3.1 rewrites the port itself, so update it if it is behind. If none of this applies, restart the relay; if it stays red, see Limitations in the instructions.',
         ),
       }
     }
@@ -82,6 +81,9 @@ async function checkReachability(): Promise<HealthResult> {
       return Date.now() - unknownSince < UNKNOWN_GRACE_MS
         ? {
             result: 'loading',
+            // A clock rather than a spinner: nothing here is progressing, the
+            // relay is waiting on other DHT nodes to report its address.
+            waiting: true,
             message: i18n(
               'Re-learning its public address after a network change. This normally takes a few minutes.',
             ),
